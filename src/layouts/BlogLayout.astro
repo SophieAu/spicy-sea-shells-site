@@ -6,13 +6,17 @@ import Footer from "../components/Footer.astro";
 interface Props {
   title: string;
   description: string;
-  creator?: string;
+  postMetadata?: {
+    author: string;
+    twitterHandle?: string;
+    publishedTime: string;
+  };
 }
 
-const { title, description, creator } = Astro.props;
+const { title, description, postMetadata } = Astro.props;
 ---
 
-<Layout title={title} description={description} creator={creator} class="blog-wrapper">
+<Layout title={title} description={description} postMetadata={postMetadata} class="blog-wrapper">
   <HeaderBlog />
   <main class="body">
     <slot />

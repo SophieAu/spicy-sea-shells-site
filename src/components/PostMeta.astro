@@ -1,11 +1,9 @@
 ---
-import { getName } from "../utils";
 import { post } from "../strings";
-import type { Author } from "../types";
 
 interface Props {
   date: Date;
-  author: Author;
+  author: string;
 }
 
 const { date, author } = Astro.props;
@@ -18,7 +16,7 @@ const formattedDate = date.toLocaleDateString("en-US", {
 ---
 
 <div class="meta">
-  <p>{post.author(getName(author))}</p>
+  <p>{post.author(author)}</p>
   <p class="date">{formattedDate}</p>
 </div>
 

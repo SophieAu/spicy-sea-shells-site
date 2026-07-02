@@ -8,20 +8,25 @@ const getProfile = (author: Author) => {
   return profile;
 };
 
-export const getTwitterHandle = (author: Author) =>
-  getProfile(author).socialMedia.twitter;
+export const getTwitterHandle = (author: Author) => {
+  const twitterUrl = getProfile(author).socialMedia.twitter;
+  if (!twitterUrl) return;
+
+  if (!twitterUrl.startsWith("https://twitter.com/")) return;
+  const handle = twitterUrl.replace("https://twitter.com/", "");
+
+  if (twitterUrl.endsWith("/")) {
+    return handle.slice(0, -1);
+  }
+  return handle;
+};
 
 export const getName = (author: Author) => getProfile(author).baseInfo.name;
 
 type SocialMediaTuple = [SocialMediaPlatform, string];
 export const getSortedSocialMedia = (socialMedia: UserInfo["socialMedia"]) => {
   const entries = Object.entries(socialMedia) as SocialMediaTuple[];
-
-  const entriesWithTwitterUrl = entries.map((sm) =>
-    (sm[0] === "twitter") ? ["twitter", `https://twitter.com/${sm[1]}`] : sm
-  ) as SocialMediaTuple[];
-
-  return entriesWithTwitterUrl.sort(([a], [b]) => a.localeCompare(b));
+  return entries.sort(([a], [b]) => a.localeCompare(b));
 };
 
 const decodeHTMLEncodedSpecialChars = (str: string) =>
