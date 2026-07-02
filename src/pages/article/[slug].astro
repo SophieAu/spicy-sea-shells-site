@@ -18,11 +18,7 @@ const { title, author, date, crosspost } = post.data;
 const { Content } = await render(post);
 ---
 
-<BlogLayout
-  title={strings.pageTitle(title)}
-  description={getExcerpt(post, 280)}
-  creator={getTwitterHandle(author)}
->
+<BlogLayout title={strings.pageTitle(title)} description={getExcerpt(post, 280)} creator={getTwitterHandle(author)}>
   <article id="post">
     <h1 class="title">{title}</h1>
     <PostMeta author={author} date={date} />
