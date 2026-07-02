@@ -15,10 +15,6 @@
     "@astrojs/rss": "^4.0.18",
     "@astrojs/sitemap": "^3.7.3",
     "astro": "^7.0.3",
-    "markdown-it": "^14.1.1",
     "typescript": "^6.0.3"
-  },
-  "devDependencies": {
-    "@types/markdown-it": "^14.1.2"
   }
 }

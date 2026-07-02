@@ -1,7 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 import profiles from "./profiles";
 import type { Author, SocialMediaPlatform, UserInfo } from "./types";
-import MarkdownIt from "markdown-it";
 
 const getProfile = (author: Author) => {
   const profile = profiles.find((user) => user.id === author);
@@ -35,11 +34,10 @@ const decodeHTMLEncodedSpecialChars = (str: string) =>
     .replace(/&amp;/g, "&");
 
 export const getExcerpt = (post: CollectionEntry<"posts">, limit?: number) => {
-  if (!post.body) return "";
+  const body = post.rendered?.html;
+  if (!body) return "";
 
-  const paragraphs = new MarkdownIt()
-    .render(post.body)
-    .match(/<p>[\s\S]*?<\/p>/g);
+  const paragraphs = body.match(/<p>[\s\S]*?<\/p>/g);
 
   const rawExcerpt = (paragraphs ?? [])
     .slice(0, 6)
