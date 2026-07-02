@@ -6,6 +6,7 @@ const externalLink = (text: string, url: string) =>
   `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 
 export const global = {
+  siteTitle: (title: string) => `${title} | Spicy Sea Shells`,
   footer: {
     preImage: "Made with",
     imageAlt: "a chili",
@@ -26,14 +27,14 @@ export const global = {
 };
 
 export const about = {
-  pageTitle: "About | Spicy Sea Shells",
+  pageTitle: "About",
   pageDescription:
     "About page of the Spicy Sea Shells, a collective of software developers, business analysts and quality analysts",
   socialMediaAlt: (platform: string) => `logo of ${platform}`,
 };
 
 export const blog = {
-  pageTitle: "Spicy Blog | Spicy Sea Shells",
+  pageTitle: "Spicy Blog",
   pageDescription:
     "Blog of the Spicy Sea Shells, a collective of software developers, business analysts and quality analysts",
   title: "Spicy Blog",
@@ -46,7 +47,7 @@ export const blog = {
 };
 
 export const post = {
-  pageTitle: (title: string) => `${title} | Spicy Sea Shells`,
+  pageTitle: (title: string) => title, // not needed but nicer for uniformity
   crosspost: (hasPrefix: boolean, site: string, url: string) =>
     `This is a crosspost from${hasPrefix ? " the" : ""} ${
       externalLink(site, url)
@@ -55,7 +56,7 @@ export const post = {
 };
 
 export const notFound = {
-  pageTitle: "404 | Spicy Sea Shells",
+  pageTitle: "404",
   pageDescription: "Page not found",
   heading: "Oh No!",
   body: `This page doesn't seem to exist. Maybe check out the ${
