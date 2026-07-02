@@ -8,14 +8,13 @@ interface Props {
   title: string;
   description: string;
   creator?: string;
-  ogImage?: string;
   class?: string;
 }
 
 const bgPatternWebp = await getImage({ src: bgPatternPng, format: "webp" });
 
-const { title, description, creator, ogImage, class: className, ...props } = Astro.props;
-const ogImagePath = new URL(ogImage ?? logo.src, BASE_URL);
+const { title, description, creator, class: className, ...props } = Astro.props;
+const ogImagePath = new URL(logo.src, BASE_URL);
 const url = new URL(Astro.url.pathname, BASE_URL);
 ---
 
