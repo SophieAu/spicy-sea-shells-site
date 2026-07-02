@@ -5,6 +5,6 @@ import { BASE_URL, paths } from './src/config';
 
 export default defineConfig({
   site: BASE_URL,
-  redirects: { '/': paths.blog },
+  redirects: { [paths.home]: paths.blog },
   integrations: [mdx(), sitemap()],
 });
