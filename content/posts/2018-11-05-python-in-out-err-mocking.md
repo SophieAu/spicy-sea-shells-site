@@ -6,7 +6,6 @@ author: "sophie"
 crosspost:
   url: https://sophieau.com/article/python-mock-stdin-stderr-stdout
   site: "Sophie's Blog"
-  hasPrefix: false
 ---
 
 Working on my latest project, [todoster](https://github.com/sophieau/todoster), forced me to learn all about input/output mocking using python's built-in `unittest` library.

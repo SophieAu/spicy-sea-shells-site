@@ -63,7 +63,6 @@ Optional frontmatter:
 crosspost:
   url: https://example.com/post
   site: "Site Name"
-  hasPrefix: false   # true → "This is a crosspost from the X", false → "This is a crosspost from X"
 ```
 
 ## Meta

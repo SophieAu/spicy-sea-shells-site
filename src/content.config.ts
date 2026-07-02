@@ -14,7 +14,6 @@ const posts = defineCollection({
       .object({
         url: z.url(),
         site: z.string(),
-        hasPrefix: z.boolean(),
       })
       .optional(),
   }),

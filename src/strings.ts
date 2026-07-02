@@ -48,10 +48,8 @@ export const blog = {
 
 export const post = {
   pageTitle: (title: string) => title, // not needed but nicer for uniformity
-  crosspost: (hasPrefix: boolean, site: string, url: string) =>
-    `This is a crosspost from${hasPrefix ? " the" : ""} ${
-      externalLink(site, url)
-    }.`,
+  crosspost: (site: string, url: string) =>
+    `This is a crosspost from ${externalLink(site, url)}.`,
   author: (name: string) => `By ${name}`,
 };
 

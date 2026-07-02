@@ -26,11 +26,7 @@ const postMetadata = { author: postAuthor, twitterHandle, publishedTime: date.to
   <article id="post">
     <h1 class="title">{title}</h1>
     <PostMeta author={postAuthor} date={date} />
-    {
-      crosspost && (
-        <p class="crosspost" set:html={strings.crosspost(crosspost.hasPrefix, crosspost.site, crosspost.url)} />
-      )
-    }
+    {crosspost && <p class="crosspost" set:html={strings.crosspost(crosspost.site, crosspost.url)} />}
     <div class="body">
       <Content />
     </div>
