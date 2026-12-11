@@ -3,7 +3,7 @@ import profiles from "./profiles";
 import type { Author, SocialMediaPlatform, UserInfo } from "./types";
 
 const getProfile = (author: Author) => {
-  const profile = profiles.find((user) => user.id === author);
+  const profile = profiles.find(user => user.id === author);
   if (!profile) throw new Error(`No profile entry for author "${author}"`);
   return profile;
 };
@@ -49,15 +49,12 @@ export const getExcerpt = (post: CollectionEntry<"posts">, limit?: number) => {
     .join(" ")
     .replace(/<\/?[^>]+(>|$)/g, "");
 
-  const text = decodeHTMLEncodedSpecialChars(rawExcerpt)
-    .replace(/\s+/g, " ")
-    .trim();
+  const text = decodeHTMLEncodedSpecialChars(rawExcerpt).replace(/\s+/g, " ").trim();
 
   if (!limit || text.length <= limit) return text;
 
   const cut = text.lastIndexOf(" ", limit);
-  return (cut > 0 ? text.slice(0, cut) : text.slice(0, limit)).trimEnd() +
-    "…";
+  return `${(cut > 0 ? text.slice(0, cut) : text.slice(0, limit)).trimEnd()}…`;
 };
 
 export const sortPosts = (posts: CollectionEntry<"posts">[]) =>

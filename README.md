@@ -1,9 +1,7 @@
 <p align="center">
-    <img alt="Spicy Sea Shells" src="assets/logo.png" width="80" />
+  <img alt="Spicy Sea Shells" src="assets/logo.png" width="80">
 </p>
-<h1 align="center">
-  Spicy Sea Shells Website
-</h1>
+<h1 align="center">Spicy Sea Shells Website</h1>
 
 Website for the Spicy Sea Shells crew. Built with Astro, deployed on Netlify.
 
@@ -20,10 +18,10 @@ npm run dev     # http://localhost:4321
 
 ## Commands
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start local dev server |
-| `npm run build` | Type-check and build for production |
+| Command           | Description                          |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Start local dev server               |
+| `npm run build`   | Type-check and build for production  |
 | `npm run preview` | Preview the production build locally |
 
 ## Content
@@ -32,15 +30,16 @@ npm run dev     # http://localhost:4321
 
 Edit `src/profiles.ts`. Fields:
 
-* `id`: unique identifier, used as the image filename prefix (e.g. `sophie` → `sophie_tall.jpg`, `sophie_wide.jpg`)
-* `name`: the name displayed on the site
-* `city`: where you're based — format as `City, Country` or `City, State`
-* `bio` and `bioShort`: a blurb about yourself — `bio` for desktop, `bioShort` for mobile. Recommended max: 180 and 160 characters respectively.
-* `socialMedia`: an object with any platforms you want displayed (all optional, max 5). Supported keys: `dribbble`, `facebook`, `github`, `instagram`, `linkedin`, `medium`, `twitter`, `website`. Every value is a full URL **except** `twitter`, which is the handle only (e.g. `solviau`, not the URL) — it doubles as the `twitter:creator` meta tag.
+- `id`: unique identifier, used as the image filename prefix (e.g. `sophie` → `sophie_tall.jpg`, `sophie_wide.jpg`)
+- `name`: the name displayed on the site
+- `city`: where you're based — format as `City, Country` or `City, State`
+- `bio` and `bioShort`: a blurb about yourself — `bio` for desktop, `bioShort` for mobile. Recommended max: 180 and 160 characters respectively.
+- `socialMedia`: an object with any platforms you want displayed (all optional, max 5). Supported keys: `dribbble`, `facebook`, `github`, `instagram`, `linkedin`, `medium`, `twitter`, `website`. Every value is a full URL **except** `twitter`, which is the handle only (e.g. `solviau`, not the URL) — it doubles as the `twitter:creator` meta tag.
 
 Profile images go in `assets/profiles/` and must be named `{id}_tall.jpg` and `{id}_wide.jpg`. Required minimum dimensions:
-* **tall**: 160px × 320px (1:2)
-* **wide**: 288px × 180px (8:5)
+
+- **tall**: 160px × 320px (1:2)
+- **wide**: 288px × 180px (8:5)
 
 ### Adding Blog Posts
 

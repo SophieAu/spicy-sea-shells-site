@@ -1,9 +1,9 @@
 ---
-import Layout from "../layouts/Layout.astro";
 import AboutHeader from "../components/AboutHeader.astro";
-import Sidebar from "../components/Sidebar.astro";
-import Profiles from "../components/Profiles.astro";
 import Footer from "../components/Footer.astro";
+import Profiles from "../components/Profiles.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Layout from "../layouts/Layout.astro";
 import { about } from "../strings";
 ---
 
@@ -31,7 +31,7 @@ import { about } from "../strings";
     }
     .header-area,
     .footer-area {
-      display: none !important;
+      display: none;
     }
   }
 
@@ -42,7 +42,7 @@ import { about } from "../strings";
       grid-column: span 2;
     }
     .sidebar-area {
-      display: none !important;
+      display: none;
     }
     .footer-area {
       background-color: var(--color-footer);

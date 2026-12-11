@@ -1,13 +1,13 @@
 ---
 import { getCollection, render } from "astro:content";
-import BlogLayout from "../../layouts/BlogLayout.astro";
 import PostMeta from "../../components/PostMeta.astro";
+import BlogLayout from "../../layouts/BlogLayout.astro";
 import { post as strings } from "../../strings";
-import { getTwitterHandle, getExcerpt, getName } from "../../utils";
+import { getExcerpt, getName, getTwitterHandle } from "../../utils";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
-  return posts.map((post) => ({
+  return posts.map(post => ({
     params: { slug: post.data.slug },
     props: { post },
   }));
@@ -22,11 +22,17 @@ const twitterHandle = getTwitterHandle(author);
 const postMetadata = { author: postAuthor, twitterHandle, publishedTime: date.toISOString() };
 ---
 
-<BlogLayout title={strings.pageTitle(title)} description={getExcerpt(post, 280)} postMetadata={postMetadata}>
+<BlogLayout
+  title={strings.pageTitle(title)}
+  description={getExcerpt(post, 280)}
+  postMetadata={postMetadata}
+>
   <article id="post">
     <h1 class="title">{title}</h1>
     <PostMeta author={postAuthor} date={date} />
-    {crosspost && <p class="crosspost" set:html={strings.crosspost(crosspost.site, crosspost.url)} />}
+    {crosspost && (
+      <p class="crosspost" set:html={strings.crosspost(crosspost.site, crosspost.url)} />
+    )}
     <div class="body">
       <Content />
     </div>

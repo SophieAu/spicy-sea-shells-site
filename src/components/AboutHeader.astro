@@ -1,8 +1,8 @@
 ---
-import { global } from "../strings";
-import BlogCTA from "./BlogCTA.astro";
 import { Image } from "astro:assets";
 import logo from "../../assets/logo.png";
+import { global } from "../strings";
+import BlogCTA from "./BlogCTA.astro";
 
 interface Props {
   class?: string;
@@ -46,14 +46,14 @@ const { class: className, ...props } = Astro.props;
   }
 
   .intro {
-    grid-row: 2/3;
+    grid-row: 2 / 3;
   }
   .blog {
-    grid-row: 3/4;
+    grid-row: 3 / 4;
   }
 
   .logo {
-    grid-column: 2/3;
+    grid-column: 2 / 3;
     width: var(--logo-height);
     height: var(--logo-height);
     place-self: start end;

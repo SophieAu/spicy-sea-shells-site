@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!!**/dist", "!!**/content"]
+    "includes": ["**", "!!**/{.astro,assets,content,dist}"]
   },
   "formatter": {
     "enabled": true,

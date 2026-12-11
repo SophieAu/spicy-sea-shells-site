@@ -1,7 +1,7 @@
 ---
-import { global } from "../strings";
-import chili from "../../assets/chili.svg";
 import { Image } from "astro:assets";
+import chili from "../../assets/chili.svg";
+import { global } from "../strings";
 
 interface Props {
   variant?: "default" | "sidebar";
@@ -12,7 +12,10 @@ interface Props {
 const { variant = "default", class: className, ...props } = Astro.props;
 ---
 
-<footer class:list={["footer", className, variant === "sidebar" ? "footer-sidebar" : "footer-default"]} {...props}>
+<footer
+  class:list={["footer", className, variant === "sidebar" ? "footer-sidebar" : "footer-default"]}
+  {...props}
+>
   {global.footer.preImage}
   <Image src={chili} alt={global.footer.imageAlt} />
   {global.footer.postImage}
