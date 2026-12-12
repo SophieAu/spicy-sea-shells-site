@@ -16,5 +16,8 @@
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.1",
     "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10"
   }
 }
