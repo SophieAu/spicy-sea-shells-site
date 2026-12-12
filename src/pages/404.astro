@@ -1,4 +1,5 @@
 ---
+import IconChili from "../../assets/chili.svg";
 import Layout from "../layouts/Layout.astro";
 import { notFound } from "../strings";
 ---
@@ -8,18 +9,25 @@ import { notFound } from "../strings";
     <h1>{notFound.heading}</h1>
     <p set:html={notFound.body} />
   </main>
+  <footer class="wave-container" aria-hidden="true">
+    <div class="wave"></div>
+    <IconChili class="chili" />
+  </footer>
 </Layout>
 
 <style>
   .root {
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
     text-align: center;
-    width: 100%;
   }
 
   .container {
-    padding-bottom: calc(100vh / 3);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: calc(100vh / 4);
 
     h1 {
       font: var(--font-hero-title);
@@ -28,6 +36,109 @@ import { notFound } from "../strings";
 
     p {
       font: var(--font-hero-text);
+    }
+  }
+
+  .wave-container {
+    --height: 16rem;
+    --bottom-padding: 2rem;
+
+    --period: 2.4s; /* time for one wave to pass the chili */
+
+    /* The wave tile is 30 x 14 units (check svg viewbox):
+       middle at 7, stroke width 6
+       -> crest at y3 (0 + 6 / 2 (half stroke width)), trough at y 11 (14 - 6 / 2).
+       (svg counts from top left corner for reasons)
+
+       Change only --wave-width, the rest scales with it. (except chili --sink) */
+    --wave-width: 15rem; /* one full crest + trough */
+    --tile-unit: calc(var(--wave-width) / 30);
+
+    --wave-height: calc(var(--tile-unit) * 14); /* 14 = tile height */
+    --amplitude: calc(var(--tile-unit) * 4); /* 4 = trough(11) - 4 - middle(7) - 4 - crest(3) */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    height: var(--height);
+    padding-bottom: var(--bottom-padding);
+    background: var(--color-primary);
+  }
+
+  .wave {
+    height: var(--wave-height);
+
+    background: var(--color-white);
+
+    /* 50% puts the middle of a tile at the screen's center. */
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 14'%3E%3Cpath d='M0 3 C7.5 3 7.5 11 15 11 C22.5 11 22.5 3 30 3' fill='none' stroke='%23000' stroke-width='6'/%3E%3C/svg%3E")
+      50% 0 / var(--wave-width) 100% repeat-x;
+    animation: drift var(--period) linear infinite;
+  }
+  @keyframes drift {
+    to {
+      mask-position: calc(50% - var(--wave-width)) 0;
+    }
+  }
+
+  .chili {
+    --chili-nudge: 0.2; /* The chili feels off-center in its box, so it's nudged right a bit */
+    --chili-width: 5rem;
+    --chili-tilt: 39deg;
+    --sink: 1.75rem; /* how far the chili sits into the line (based on what looks good) */
+
+    position: absolute;
+    left: calc(50% - var(--chili-width) * (0.5 - var(--chili-nudge)));
+
+    /* middle(7) + half the stroke width (6 / 2 = 3) => chili sits ON TOP of wave */
+    bottom: calc(var(--bottom-padding) + var(--tile-unit) * (7 + 3) - var(--sink));
+
+    width: var(--chili-width);
+    height: auto;
+
+    transform-origin: calc((0.5 - var(--chili-nudge)) * 100%) 85%;
+
+    animation:
+      rise var(--period) cubic-bezier(0.5, 0, 0.5, 1) infinite,
+      tilt var(--period) linear infinite;
+    /* The middle of a tile starts at the screen's center, so both start 50% through */
+    animation-delay: calc(var(--period) * -0.5);
+  }
+
+  /* Keyframe % = position along the tile. Each half of the line is the curve
+     cubic-bezier(0.5, 0, 0.5, 1) draws, so rise uses it as its timing. */
+  @keyframes rise {
+    0%,
+    100% {
+      /* crest */
+      translate: 0 calc(var(--amplitude) * -1);
+    }
+    50% {
+      /* trough */
+      translate: 0 var(--amplitude);
+    }
+  }
+
+  @keyframes tilt {
+    0%,
+    50%,
+    100% {
+      rotate: 0deg;
+    }
+    25% {
+      rotate: var(--chili-tilt);
+    }
+    75% {
+      rotate: calc(var(--chili-tilt) * -1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wave,
+    .chili {
+      animation: none;
     }
   }
 </style>
